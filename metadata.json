@@ -1,0 +1,6 @@
+{
+  "name": "Born to be Art",
+  "description": "ระบบบันทึกทะเบียนประวัตินักเรียน ตารางเช็คชื่อเข้าคลาสเรียน และสรุปรายงานแฟ้มผลงานศิลปะสำหรับสถาบัน Born to be Art",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

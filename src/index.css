@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --color-brand-dark: #1C1C1C;
+  --color-brand-gold: #A68A64;
+  --color-brand-sand: #FAF9F6;
+  --color-brand-border: #E5E2DE;
+  --color-brand-lightbg: #F5F2EF;
+  --color-brand-beige: #F9F8F6;
+  --color-brand-secondary: #D2B48C;
+}
+
+@layer utilities {
+  /* Elegant customized sleek look */
+  .transition-sleek {
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+body {
+  background-color: #FAF9F6;  /* Set primary background color */
+  color: #1C1C1C;            /* Set modern dark charcoal color */
+  font-family: var(--font-sans);
+}
