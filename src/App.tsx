@@ -112,6 +112,7 @@ export default function App() {
 
   // Modal control & Navigation control
   const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [authInitialRegister, setAuthInitialRegister] = useState(false);
   const [activeView, setActiveView] = useState<'dashboard' | 'calendar' | 'attendance' | 'portfolio' | 'reg' | null>('dashboard');
   const [activeStudentId, setActiveStudentId] = useState<string | null>(null);
 
@@ -566,19 +567,46 @@ export default function App() {
             </div>
           </div>
 
-          <button
-            onClick={() => setIsAuthOpen(true)}
-            className="flex items-center gap-2 px-5 py-2 bg-white border border-brand-dark text-brand-dark hover:bg-brand-dark hover:text-white text-xs font-semibold uppercase tracking-wider transition-sleek focus:outline-none rounded-none font-display shrink-0"
-            id="register-login-header-button"
-          >
-            <KeyRound className="w-3.5 h-3.5" />
-            <span>
-              {currentUser 
-                ? `แผงควบคุมหลัก •พี่${currentUser.nickname}`
-                : 'เข้าสู่แผงควบคุมพี่ติวเตอร์'
-              }
-            </span>
-          </button>
+          <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+            {currentUser ? (
+              <button
+                onClick={() => {
+                  setAuthInitialRegister(false);
+                  setIsAuthOpen(true);
+                }}
+                className="flex items-center justify-center gap-2 px-5 py-2 bg-white border border-brand-dark text-brand-dark hover:bg-brand-dark hover:text-white text-xs font-semibold uppercase tracking-wider transition-sleek focus:outline-none rounded-none font-display shrink-0 w-full sm:w-auto"
+                id="register-login-header-button"
+              >
+                <KeyRound className="w-3.5 h-3.5" />
+                <span>แผงควบคุมหลักแอดมิน</span>
+              </button>
+            ) : (
+              <>
+                <button
+                  onClick={() => {
+                    setAuthInitialRegister(false);
+                    setIsAuthOpen(true);
+                  }}
+                  className="flex items-center justify-center gap-2 px-5 py-2.5 bg-white border border-brand-dark text-brand-dark hover:bg-brand-dark hover:text-white text-xs font-bold uppercase tracking-wider transition-sleek focus:outline-none rounded-none font-display shrink-0 w-full sm:w-auto cursor-pointer"
+                  id="login-header-button"
+                >
+                  <KeyRound className="w-3.5 h-3.5" />
+                  <span>เข้าสู่ระบบพี่ติวเตอร์</span>
+                </button>
+                <button
+                  onClick={() => {
+                    setAuthInitialRegister(true);
+                    setIsAuthOpen(true);
+                  }}
+                  className="flex items-center justify-center gap-2 px-5 py-2.5 bg-brand-dark text-white hover:bg-brand-gold border border-brand-dark hover:border-brand-gold text-xs font-bold uppercase tracking-wider transition-sleek focus:outline-none rounded-none font-display shrink-0 w-full sm:w-auto shadow-sm cursor-pointer"
+                  id="register-header-button"
+                >
+                  <GraduationCap className="w-4 h-4" />
+                  <span>ลงทะเบียนพี่ติวใหม่</span>
+                </button>
+              </>
+            )}
+          </div>
         </div>
 
         {/* THE 4 HORIZONTAL SUMMARY CARDS SPREAD (กรอบสรุปข้อมูล 4 กรอบเรียงเป็นแนวนอน) */}
@@ -835,6 +863,7 @@ export default function App() {
         pendingApprovalTutors={tutors.filter(t => !t.isApproved)}
         onApproveTutor={handleApproveTutor}
         allTutors={tutors}
+        initialRegisterMode={authInitialRegister}
       />
 
     </div>

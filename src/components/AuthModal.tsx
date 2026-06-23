@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, Check, ShieldAlert, KeyRound, User, Mail, School, Sparkles, LogOut } from 'lucide-react';
 import { Tutor } from '../types';
 
@@ -17,6 +17,7 @@ interface AuthModalProps {
   pendingApprovalTutors: Tutor[];
   onApproveTutor: (tutorId: string) => void;
   allTutors: Tutor[];
+  initialRegisterMode?: boolean;
 }
 
 export default function AuthModal({
@@ -28,9 +29,16 @@ export default function AuthModal({
   onLogout,
   pendingApprovalTutors,
   onApproveTutor,
-  allTutors
+  allTutors,
+  initialRegisterMode = false
 }: AuthModalProps) {
   const [isRegisterMode, setIsRegisterMode] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setIsRegisterMode(initialRegisterMode);
+    }
+  }, [isOpen, initialRegisterMode]);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   
